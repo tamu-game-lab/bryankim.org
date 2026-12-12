@@ -1,0 +1,54 @@
+# Dr. Bryan Kim — Game Design Professor at Texas A&M University (bryankim.org)
+
+> Personal academic website and interactive portfolio of Dr. Bryan Kim, tenure-track Assistant Professor of Game Design at Texas A&M University (PVFA) and Director of the Texas A&M Game Lab (https://tamu.games/).
+
+## Credentials & Roles
+- **Position**: Assistant Professor of Game Design (Tenure-Track), Visualization Program, College of Performance, Visualization & Fine Arts (PVFA), Texas A&M University
+- **Lab & Fellowships**: Director, Texas A&M Game Lab (https://tamu.games/); Faculty Fellow, Institute for Applied Creativity (IAC); Core Faculty, Ph.D. in Visual Computing & Interactive Media (VCIM)
+- **Education**: Ph.D. in Critical Game Design, Rensselaer Polytechnic Institute (first Ph.D.-granting program in Critical Game Design in the United States); M.E.T., Carnegie Mellon University Entertainment Technology Center; B.S., Purdue University
+- **Industry**: Former Fortnite Battle Royale Producer at Epic Games; Founder & CEO of MeDKit
+- **Research Expertise**: Game Design & Development, Serious Games, Therapeutic Games / Digital Therapeutics, Educational Games, XR Game Research, Accessible & Brain-Computer Interface (EEG/BCI) Gaming, Alzheimer's Cognitive Training Games, AI in Gaming
+
+## TAMU Courses Taught
+- VIST 205: Visualization Studio I
+- VIST 305: Visualization Studio II
+- VIST 405: Visualization Studio III
+- VIST 386: Game Design I
+- VIST 428 / VIZA 638: Advanced Game Design
+- VIST 487 / CSCE 443: Game Development
+
+## Official Texas A&M PVFA Degree Pages
+- [B.S. in Visualization](https://pvfa.tamu.edu/academics/visualization-program/b-s-in-visualization/)
+- [Game Design & Development Minor](https://pvfa.tamu.edu/academics/visualization-program/minor-in-game-design-and-development/)
+- [Ph.D. in Visual Computing & Interactive Media](https://pvfa.tamu.edu/academics/visualization-program/ph-d-in-visual-computing-and-interactive-media/)
+
+## Texas A&M Game Lab Projects
+- Think It Rover (https://tamu.games/projects/think-it-rover/): Unreal Engine Mars rover BCI game for Alzheimer's cognitive training — An Unreal Engine Mars exploration prototype pairing a 14-channel EEG headset (EMOTIV EPOC X) with gentle body lean, facial cues, and Recovery Log memory recall.
+- Creative Care (https://tamu.games/projects/creative-care/): XR reminiscence therapy for older adults — Familiar scenes, music, and personal photographs rebuilt as gentle XR spaces supporting reminiscence therapy for older adults.
+- Eye Rehab (https://tamu.games/projects/eye-rehab/): Eye-tracking VR vision rehabilitation — Clinical vision-training exercises redesigned as playable eye-tracking VR levels with session-level gaze measurement.
+- XR Piano / 88 Dimension (https://tamu.games/projects/xr-piano/): Mixed-reality jazz improvisation — A passthrough mixed-reality layer over an acoustic piano that transforms live jazz improvisation into playable visual worlds.
+- LOB Game (https://tamu.games/projects/lob-game/): Strategy game for construction education — A construction-science strategy game about job-site logistics, crew sequencing, and Line-of-Balance scheduling.
+- Social Media Literacy (https://tamu.games/projects/social-media-literacy/): AI-assisted game for spotting feed manipulation — A serious game helping teenagers spot phishing, misinformation, and manipulation in social feeds with LLM-assisted debriefing.
+- Math Education Game (https://tamu.games/projects/math-education/): Game-based math learning & AI assessment — Spatial puzzle levels building algebraic reasoning through experimentation, paired with AI-driven game-based learning assessment.
+- DuoRehab (https://tamu.games/projects/duorehab/): Camera-scored rehab moves you act out — A physical rehabilitation rhythm game where real-time camera tracking scores how closely you match each therapeutic movement.
+
+## Selected Publications
+- AERA 2027 (Accepted): Designing Artificial Intelligence-Driven Game-Based Learning Assessment for Secondary School Students (Bryan Kim et al.)
+- IEEE GEM 2026: A Serious-Game Framework Fusing Progression and Emergence for Line-of-Balance Scheduling (Bryan Kim et al.)
+- Meaningful XR 2026: VR Wellness: Comparing Virtual Reality and Video Delivery of Brief Choreography-Based Wellness Sessions: A Study Design (Bryan Kim; Uzo Nwankpa; Michael Bruner; Jinsil Hwaryoung Seo)
+- Meaningful XR 2026: Creative Care: Enhancing Elderly Mental Health Through Immersive Memory Environments (Kayley Vu; Lynn Kim; Bryan Kim; Jinsil Hwaryoung Seo; Brittany Garcia)
+- IEEE VR ReViSI 2026 Workshop: Project Deep Dive: Investigating Audio-Visual Cue Design for Stress-Response Training in Underwater VR Environments (Jong-In Lee; Brennan Porterfield Casey; Alfredo Castro-Rosas; Drew Turner; Daniel Nunez; Bryan Kim)
+- Meaningful Play 2024: Game Mechanics and Aesthetics Design Framework in Digital Therapeutics for Stroke-related Visual Impairment (Bryan Kim; Ye Chan Kim; Hyun Jin Shin; Jee-in Kim)
+- ACM GoodIT 2023: Game-Driven Practices for Social Skills: Exploring Usability for Children with Autism Spectrum Disorder (Bryan Kim; Ye Chan Kim; Jin Joo Son; Da-Yea Song; Ill Jin Lee; Jae Hyun Han; Doori Kim; Hee Jeong Yoo; Jee-In Kim)
+- IEEE GEM 2022: Using Selective Simulation to Create Digital Therapeutics for Educating Social Skills to Children with High-Functioning ASD (Bryan Kim)
+- ICCT 2022: ASDCLAIMS: Twitter Dataset of Claims on Autism Spectrum Disorder (Michelle Kim; Bryan Kim; Jung Hwan Kim; Jee-In Kim)
+- CHI PLAY 2019: Game With A Purpose To Collect Home Audio Data (Bryan Kim; Yi Cheng; Zixuan Li; Ruoxi Li; Chenchen Tan; Shuo Wang; Yifeng Shi; Jessica Hammer)
+- DKOU 2017: MRI-based 3D Simulation of Transtrochanteric Anterior Rotational Osteotomy for Osteonecrosis of Femoral Head (Jun-Young Kim; Jaeyeong Park; Bryan Kim; et al.)
+
+## Contact & Links
+- Email: bryankim@tamu.edu
+- Lab Website: https://tamu.games/
+- Official PVFA Profile: https://pvfa.tamu.edu/staff/bryan-kim/
+- Google Scholar: https://scholar.google.com/citations?user=o9k2tG0AAAAJ&hl=en
+- LinkedIn: https://www.linkedin.com/in/bryankimg/
+- CV: https://bryankim.org/cv.pdf

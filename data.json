@@ -1,57 +1,73 @@
 {
   "name": "Bryan Kim",
+  "honorific": "Dr. Bryan Kim",
   "roles": [
     "Assistant Professor of Game Design, Texas A&M University",
     "Director, Texas A&M Game Lab"
   ],
   "institution": "Texas A&M University",
-  "college": "College of Performance, Visualization & Fine Arts",
+  "college": "College of Performance, Visualization & Fine Arts (PVFA)",
   "email": "bryankim@tamu.edu",
   "tags": [
-    "Game Design",
-    "Digital Therapeutics",
-    "Interactive Media",
-    "HCI",
-    "XR/VR"
+    "Game Design & Development",
+    "Serious Games",
+    "Therapeutic Games",
+    "Educational Games",
+    "XR Research",
+    "Accessible & BCI Gaming",
+    "AI in Gaming"
   ],
-  "bio": "Assistant Professor at Texas A&M University researching the intersection of game design, health, and interactive technology. My work focuses on making games that heal, teach, and connect people, from VR digital therapeutics for stroke patients to mobile games that help children with autism build social skills. I believe play is one of the most powerful tools we have for human wellbeing.",
-  "funFact": "I believe the best games are the ones where you forget you're learning. This website is my proof of concept. You're playing one right now.",
+  "bio": "Tenure-track Assistant Professor of Game Design at Texas A&M University (PVFA), Director of the Texas A&M Game Lab, Faculty Fellow at the Institute for Applied Creativity, and Core Faculty in the VCIM Ph.D. program. I earned my Ph.D. in Critical Game Design from Rensselaer Polytechnic Institute—the first Ph.D.-granting program in the field in the United States—following CMU's ETC, Fortnite production at Epic Games, and founding MeDKit.",
   "links": {
     "cv": "cv.pdf",
     "scholar": "https://scholar.google.com/citations?user=o9k2tG0AAAAJ&hl=en",
     "linkedin": "https://www.linkedin.com/in/bryankimg/",
-    "lab": "https://tamu.games/"
+    "lab": "https://tamu.games/",
+    "pvfa": "https://pvfa.tamu.edu/staff/bryan-kim/"
   },
+  "officialLinks": [
+    {"label": "B.S. in Visualization", "url": "https://pvfa.tamu.edu/academics/visualization-program/b-s-in-visualization/"},
+    {"label": "Game Design & Development Minor", "url": "https://pvfa.tamu.edu/academics/visualization-program/minor-in-game-design-and-development/"},
+    {"label": "Ph.D. in Visual Computing & Interactive Media", "url": "https://pvfa.tamu.edu/academics/visualization-program/ph-d-in-visual-computing-and-interactive-media/"}
+  ],
+  "courses": [
+    {"code": "VIST 205", "title": "Visualization Studio I"},
+    {"code": "VIST 305", "title": "Visualization Studio II"},
+    {"code": "VIST 405", "title": "Visualization Studio III"},
+    {"code": "VIST 386", "title": "Game Design I"},
+    {"code": "VIST 428 / VIZA 638", "title": "Advanced Game Design"},
+    {"code": "VIST 487 / CSCE 443", "title": "Game Development"}
+  ],
   "background": [
     {
       "year": "2015",
       "place": "Purdue University",
-      "what": "Bachelor of Science, Computer Graphics Technology",
+      "what": "B.S., Computer Graphics Technology",
       "more": ""
     },
     {
       "year": "2019",
       "place": "Carnegie Mellon University",
-      "what": "Masters of Entertainment Technology, Entertainment Technology Center",
-      "more": ""
+      "what": "M.E.T., Entertainment Technology Center",
+      "more": "Master of Entertainment Technology focused on interdisciplinary game production, rapid prototyping, and AR/VR."
     },
     {
       "year": "2019",
       "place": "Epic Games",
       "what": "Production, Fortnite Battle Royale",
-      "more": "Shipped Fishing, Harpoon Gun, Swimming, Motorboat, Lightsabers, Star Wars live event, Batarang, Bat Grappler, and Taco Time. Coordinated daily company-wide playtests with 100+ testers."
+      "more": "Shipped Fishing, Harpoon Gun, Swimming, Motorboat, Lightsabers, Star Wars live event, Batarang, Bat Grappler, and Taco Time. Coordinated daily 100+ tester playtests."
     },
     {
       "year": "2020",
       "place": "MeDKit",
       "what": "Founder & CEO",
-      "more": "Led a health game startup from inception. Secured $210K investment. Built five therapeutic games for visual rehab, ASD support, and children's health education."
+      "more": "Founded a digital therapeutics studio building five therapeutic games for vision rehabilitation, ASD social skills, and children's health education."
     },
     {
       "year": "2025",
       "place": "Rensselaer Polytechnic Institute",
-      "what": "Doctor of Philosophy, Critical Game Design",
-      "more": ""
+      "what": "Ph.D., Critical Game Design (First U.S. Program)",
+      "more": "Graduated from the first Ph.D.-granting program in Critical Game Design in the United States, bridging critical game theory with digital therapeutics."
     },
     {
       "year": "Now",
@@ -60,310 +76,178 @@
         "Assistant Professor of Game Design",
         "Director, Texas A&M Game Lab"
       ],
-      "more": ""
+      "more": "Teaching VIST 205, 305, 405, 386, 428/VIZA 638, and 487/CSCE 443; Faculty Fellow (IAC) and Core Faculty in the VCIM Ph.D. program."
     }
   ],
   "lab": {
     "name": "Texas A&M Game Lab",
     "url": "https://tamu.games/",
-    "description": "A research lab exploring the intersection of game design, health, and interactive technology. We build games that serve as therapeutic tools, educational platforms, and vehicles for social good.",
+    "description": "Working prototypes evaluated with real users across serious games, digital therapeutics, educational games, XR, accessible BCI gaming, and AI in games.",
     "focusAreas": [
-      "Health games & digital therapeutics",
-      "Game-driven social skills training",
-      "VR/AR therapeutic applications",
-      "Serious game design frameworks"
+      "Serious & therapeutic games",
+      "Alzheimer's & accessible BCI gaming",
+      "XR / VR / MR prototypes",
+      "Educational games & AI assessment"
     ],
-    "openCall": "Looking for motivated students passionate about using games to improve lives. If you believe play can be medicine, let's talk.",
     "projects": [
+      {
+        "id": "think-it-rover",
+        "title": "Think It Rover",
+        "hook": "Unreal Engine Mars rover BCI game for Alzheimer's cognitive training",
+        "color": "#d97706",
+        "blurb": "An Unreal Engine Mars exploration prototype pairing a 14-channel EEG headset (EMOTIV EPOC X) with gentle body lean, facial cues, and Recovery Log memory recall.",
+        "words": "Built in Unreal Engine for Alzheimer's and accessible BCI research: pilot rover TIR-01 using body lean, eyebrow/jaw cues, and mental commands, then confirm Recovery Log landmarks from memory.",
+        "collabs": [],
+        "image": "assets/projects/think-it-rover.webp",
+        "clip": "",
+        "demo": "https://tamu.games/games/rover.html?embed",
+        "link": "https://tamu.games/projects/think-it-rover/"
+      },
       {
         "id": "creative-care",
         "title": "Creative Care",
         "hook": "XR reminiscence therapy for older adults",
         "color": "#f2b21c",
-        "blurb": "Familiar scenes, music, and memory prompts rebuilt as gentle interactive spaces, designed to support reminiscence therapy for older adults.",
-        "words": "An immersive photo experience: in XR you keep sight of your own surroundings, then step inside a personal photograph and talk about your past from within it. Reminiscence practice built for elders.",
+        "blurb": "Familiar scenes, music, and personal photographs rebuilt as gentle XR spaces supporting reminiscence therapy for older adults.",
+        "words": "In XR you keep sight of your surroundings, then step inside a personal photograph and talk about memories from within it.",
         "collabs": [
-          {
-            "name": "Soft Interaction Lab",
-            "url": "https://www.softinteraction.com"
-          }
+          {"name": "Soft Interaction Lab", "url": "https://www.softinteraction.com"}
         ],
         "image": "assets/projects/creative-care.webp",
         "clip": "assets/clips/creative-care-1.mp4",
-        "link": "https://tamu.games/#showcase/creative-care"
+        "demo": "https://tamu.games/games/step.html?embed",
+        "link": "https://tamu.games/projects/creative-care/"
       },
       {
         "id": "eye-rehab",
         "title": "Eye Rehab",
-        "hook": "Game-based vision rehabilitation",
+        "hook": "Eye-tracking VR vision rehabilitation",
         "color": "#2e6fd8",
-        "blurb": "Vision-training exercises redesigned as playable levels, with performance measured across every session.",
+        "blurb": "Clinical vision-training exercises redesigned as playable eye-tracking VR levels with session-level gaze measurement.",
         "words": "Eye-tracking VR on the Pico 4, training saccades and smooth pursuit for patients with sixth-nerve palsy.",
         "collabs": [],
         "image": "assets/projects/eye-rehab.webp",
         "clip": "assets/clips/eye-rehab-2.mp4",
-        "link": "https://tamu.games/#showcase/eye-rehab"
+        "demo": "https://tamu.games/games/follow.html?embed",
+        "link": "https://tamu.games/projects/eye-rehab/"
       },
       {
         "id": "xr-piano",
         "title": "XR Piano / 88 Dimension",
         "hook": "Mixed-reality jazz improvisation",
         "color": "#7d53c8",
-        "blurb": "A passthrough mixed-reality layer over an acoustic piano that visualizes jazz improvisation in real time as the musician plays.",
-        "words": "You progress through different dimensions, each unlocked by learning a different kind of jazz knowledge. Improvisation as a world you climb through, in XR.",
+        "blurb": "A passthrough mixed-reality layer over an acoustic piano that transforms live jazz improvisation into playable visual worlds.",
+        "words": "Progress through dimensions unlocked by jazz harmony—improvisation as a world you climb through in XR.",
         "collabs": [
-          {
-            "name": "Dr. Alessandro Fadini",
-            "url": "https://pvfa.tamu.edu/staff/alessandro-fadini/"
-          }
+          {"name": "Dr. Alessandro Fadini", "url": "https://pvfa.tamu.edu/staff/alessandro-fadini/"}
         ],
         "image": "assets/projects/xr-piano.webp",
         "clip": "assets/clips/xr-piano-1.mp4",
-        "link": "https://tamu.games/#showcase/xr-piano"
+        "demo": "https://tamu.games/games/play.html?embed",
+        "link": "https://tamu.games/projects/xr-piano/"
       },
       {
         "id": "lob-game",
         "title": "LOB Game",
         "hook": "Strategy game for construction education",
         "color": "#ee8a1f",
-        "blurb": "A construction-science strategy game about managing a job site: logistics, sequencing, and resource decisions under realistic constraints.",
-        "words": "You play the construction manager bridging the job site and the project owner, and the play is the schedule itself: penciling and smoothing Line of Balance curves. Built working directly with the construction industry.",
+        "blurb": "A construction-science strategy game about job-site logistics, crew sequencing, and Line-of-Balance scheduling.",
+        "words": "Play as the construction manager smoothing Line-of-Balance curves built directly with industry partners. Published at IEEE GEM 2026.",
         "collabs": [
-          {
-            "name": "Soft Interaction Lab",
-            "url": "https://www.softinteraction.com"
-          },
-          {
-            "name": "Dr. Zofia Rybkowski",
-            "url": "https://www.arch.tamu.edu/directory/zofia-k-rybkowski/"
-          },
-          {
-            "name": "Dr. H. David Jeong",
-            "url": "https://www.arch.tamu.edu/directory/h-david-jeong/"
-          }
+          {"name": "Soft Interaction Lab", "url": "https://www.softinteraction.com"},
+          {"name": "Dr. Zofia Rybkowski", "url": "https://www.arch.tamu.edu/directory/zofia-k-rybkowski/"},
+          {"name": "Dr. H. David Jeong", "url": "https://www.arch.tamu.edu/directory/h-david-jeong/"}
         ],
         "image": "assets/projects/lob-game.webp",
         "clip": "assets/clips/lob-game-2.mp4",
-        "link": "https://tamu.games/#showcase/lob-game"
+        "demo": "https://tamu.games/games/smooth.html?embed",
+        "link": "https://tamu.games/projects/lob-game/"
       },
       {
         "id": "social-media-literacy",
         "title": "Social Media Literacy",
-        "hook": "Recognizing manipulation in the feed",
+        "hook": "AI-assisted game for spotting feed manipulation",
         "color": "#e0443a",
-        "blurb": "A game about misinformation and media literacy: players learn to recognize manipulation techniques by encountering them in play.",
-        "words": "Teaching teenagers the real outcomes of social media, from phishing to cyberbullying, and how to build healthy habits of use.",
-        "collabs": [],
+        "blurb": "A serious game helping teenagers spot phishing, misinformation, and manipulation in social feeds with LLM-assisted debriefing.",
+        "words": "Players encounter real social-feed manipulation tactics in play and reflect through interactive debrief dialogue.",
+        "collabs": [
+          {"name": "Dr. Lu Tang", "url": "https://lutang.org/"}
+        ],
         "image": "assets/projects/social-media-literacy.webp",
         "clip": "",
-        "link": "https://tamu.games/#showcase/social-media-literacy"
+        "demo": "https://tamu.games/games/flag.html?embed",
+        "link": "https://tamu.games/projects/social-media-literacy/"
       },
       {
         "id": "math-education",
         "title": "Math Education Game",
-        "hook": "Game-based math learning",
+        "hook": "Game-based math learning & AI assessment",
         "color": "#13998f",
-        "blurb": "Math practice redesigned as play: puzzle levels that build number sense and problem-solving through experimentation rather than drills.",
-        "words": "",
+        "blurb": "Spatial puzzle levels building algebraic reasoning through experimentation, paired with AI-driven game-based learning assessment.",
+        "words": "Built with REGAL Lab at the University of Maryland to unite algebraic reasoning with playful spatial routes.",
         "collabs": [
-          {
-            "name": "Dr. Fengfeng Ke, University of Maryland",
-            "url": "https://regal.umd.edu/"
-          }
+          {"name": "Dr. Fengfeng Ke, UMD", "url": "https://regal.umd.edu/"}
         ],
         "image": "assets/projects/math-education.webp",
         "clip": "",
-        "link": "https://tamu.games/#showcase/math-education"
+        "demo": "https://tamu.games/games/deliver.html?embed",
+        "link": "https://tamu.games/projects/math-education/"
       },
       {
         "id": "duorehab",
         "title": "DuoRehab",
-        "hook": "Rehab moves you act out, like Just Dance",
+        "hook": "Camera-scored rehab moves you act out",
         "color": "#2e9e57",
-        "blurb": "A single-player rehab game. You act out each move, like Just Dance but in rehab form, and the camera scores how closely you match.",
-        "words": "",
+        "blurb": "A physical rehabilitation rhythm game where real-time camera tracking scores how closely you match each therapeutic movement.",
+        "words": "Act out guided stretches like a rhythm game while the camera tracks form and consistency.",
         "collabs": [],
         "image": "assets/projects/duorehab.webp",
         "clip": "",
-        "link": "https://tamu.games/#showcase/duorehab"
+        "demo": "https://tamu.games/games/move.html?embed",
+        "link": "https://tamu.games/projects/duorehab/"
       }
     ]
   },
   "projects": [
-    {
-      "title": "Emotion Adventure",
-      "org": "MeDKit",
-      "role": "Lead Designer",
-      "year": "2023",
-      "category": "health",
-      "description": "Mobile game for ASD children, emotion and social skills training.",
-      "detail": "Designed to enhance cognitive, social, and emotion-situation recognition for children with ASD. 50+ downloads from families and clinicians.",
-      "link": ""
-    },
-    {
-      "title": "LunchLaunch",
-      "org": "MeDKit",
-      "role": "Developer",
-      "year": "2023",
-      "category": "health",
-      "description": "Mobile educational shooting game for children.",
-      "detail": "Transformed traditional shooting mechanics into educational experiences for children.",
-      "link": ""
-    },
-    {
-      "title": "HayStackToe",
-      "org": "MeDKit",
-      "role": "Developer",
-      "year": "2022",
-      "category": "health",
-      "description": "Mobile-PC cross-platform team party game.",
-      "detail": "Reimagines Tic-tac-toe as a collaborative cross-platform party game for children.",
-      "link": ""
-    },
-    {
-      "title": "Double Walker",
-      "org": "MeDKit",
-      "role": "Developer",
-      "year": "2021",
-      "category": "health",
-      "description": "Mobile AR self-care game for ASD children.",
-      "detail": "An augmented reality self-care experience designed for children with Autism Spectrum Disorder.",
-      "link": ""
-    },
-    {
-      "title": "ERL Soil Project",
-      "org": "Rensselaer Polytechnic Institute",
-      "role": "Research Assistant",
-      "year": "2023",
-      "category": "research",
-      "description": "Artistic science game on soil, nutrient cycle, and climate change.",
-      "detail": "Room-scale immersive projection using Houdini simulation and AI procedural generation to teach about carbon sequestration and climate change.",
-      "link": ""
-    },
-    {
-      "title": "Arbnb by Carpet",
-      "org": "Carnegie Mellon University",
-      "role": "Producer / Design Director",
-      "year": "2019",
-      "category": "academic",
-      "description": "Academic semester project 4, AR experience.",
-      "detail": "Semester-long academic project at the ETC exploring augmented reality.",
-      "link": "https://kws1229.wixsite.com/bryankim/copy-of-burnt-onion-studio"
-    },
-    {
-      "title": "Burnt Onion Studio",
-      "org": "Carnegie Mellon University",
-      "role": "Producer",
-      "year": "2019",
-      "category": "academic",
-      "description": "Year-long game dev project modeled on AAA studio practices.",
-      "detail": "Pre-production package, Scrum, daily stand-ups. A masterclass in team-scale game production.",
-      "link": "https://kws1229.wixsite.com/bryankim/copy-of-pupil"
-    },
-    {
-      "title": "Pupil",
-      "org": "Carnegie Mellon University",
-      "role": "Designer & Prototyper",
-      "year": "2018",
-      "category": "academic",
-      "description": "AR applications for enhancing classroom learning.",
-      "detail": "Playtested with five schools. International recognition for AR classroom innovation.",
-      "link": "https://kws1229.wixsite.com/bryankim/copy-of-neo"
-    },
-    {
-      "title": "NEO",
-      "org": "Carnegie Mellon University + Princeton",
-      "role": "Designer, Artist, Tester",
-      "year": "2018",
-      "category": "academic",
-      "description": "Online crowd-sourcing PC game for mapping neural networks.",
-      "detail": "Collaborated with Princeton. Playtested with 200 players to refine the design.",
-      "link": "https://kws1229.wixsite.com/bryankim/neo"
-    },
-    {
-      "title": "HOME",
-      "org": "Carnegie Mellon University",
-      "role": "Producer / Designer",
-      "year": "2018",
-      "category": "bvw",
-      "description": "Building Virtual Worlds Round 5.",
-      "detail": "Final round project in the renowned BVW course at CMU's ETC.",
-      "link": "https://kws1229.wixsite.com/bryankim/copy-of-oculus-project"
-    },
-    {
-      "title": "The Other Day",
-      "org": "Carnegie Mellon University",
-      "role": "Producer / Designer",
-      "year": "2018",
-      "category": "bvw",
-      "description": "Building Virtual Worlds Round 4.",
-      "detail": "Fourth round project in BVW.",
-      "link": "https://kws1229.wixsite.com/bryankim/copy-of-fove-project"
-    },
-    {
-      "title": "Personal Space Invaders",
-      "org": "Carnegie Mellon University",
-      "role": "Producer / Designer",
-      "year": "2018",
-      "category": "bvw",
-      "description": "Building Virtual Worlds Round 3.",
-      "detail": "Third round project in BVW.",
-      "link": "https://kws1229.wixsite.com/bryankim/copy-of-hololens-project"
-    },
-    {
-      "title": "Fantastic 4orest",
-      "org": "Carnegie Mellon University",
-      "role": "Producer / Designer",
-      "year": "2018",
-      "category": "bvw",
-      "description": "Building Virtual Worlds Round 2.",
-      "detail": "Second round project in BVW.",
-      "link": "https://kws1229.wixsite.com/bryankim/copy-of-htc-vive-project"
-    },
-    {
-      "title": "For the Duck's Sake",
-      "org": "Carnegie Mellon University",
-      "role": "Producer / Designer",
-      "year": "2018",
-      "category": "bvw",
-      "description": "Building Virtual Worlds Round 1.",
-      "detail": "First round project in BVW.",
-      "link": "https://kws1229.wixsite.com/bryankim/copy-of-hipjoint-project"
-    },
-    {
-      "title": "Dragon Solo Project",
-      "org": "Carnegie Mellon University",
-      "role": "Solo Developer",
-      "year": "2018",
-      "category": "bvw",
-      "description": "Building Virtual Worlds Round 0, solo project.",
-      "detail": "Solo introductory project for BVW.",
-      "link": "https://kws1229.wixsite.com/bryankim/copy-of-htc-vive-project-1"
-    },
-    {
-      "title": "2019 Pittsburgh Global Game Jam",
-      "org": "Global Game Jam",
-      "role": "Developer",
-      "year": "2019",
-      "category": "game-jam",
-      "description": "Game jam project.",
-      "detail": "48-hour game jam at the Pittsburgh Global Game Jam site.",
-      "link": "https://kws1229.wixsite.com/bryankim/copy-of-home-1"
-    },
-    {
-      "title": "Project Bespin",
-      "org": "Carnegie Mellon University",
-      "role": "3D Artist",
-      "year": "2018",
-      "category": "3d-design",
-      "description": "3D environment design project.",
-      "detail": "3D modeling and environment design.",
-      "link": "https://kws1229.wixsite.com/bryankim/copy-of-home"
-    }
+    {"title": "Emotion Adventure", "org": "MeDKit", "role": "Lead Designer", "year": "2023", "category": "health", "description": "Mobile game for ASD children, emotion and social skills training.", "detail": "Cognitive, social, and emotion-situation recognition for children with ASD. 50+ family and clinician downloads.", "videos": [{"label": "Gameplay Demo ↗", "url": "https://www.youtube.com/watch?v=prkJ2WN-asw"}]},
+    {"title": "LunchLaunch", "org": "MeDKit", "role": "Developer", "year": "2023", "category": "health", "description": "Mobile educational shooting game for children.", "detail": "Transformed classic arcade shooting mechanics into children's nutrition learning."},
+    {"title": "HayStackToe", "org": "MeDKit", "role": "Developer", "year": "2022", "category": "health", "description": "Mobile-PC cross-platform team party game.", "detail": "Reimagines Tic-tac-toe as a collaborative cross-platform party game."},
+    {"title": "Double Walker", "org": "MeDKit", "role": "Developer", "year": "2021", "category": "health", "description": "Mobile AR self-care game for ASD children.", "detail": "Augmented reality self-care routines designed for children with ASD."},
+    {"title": "ERL Soil Project", "org": "Rensselaer Polytechnic Institute", "role": "Research Assistant", "year": "2023", "category": "research", "description": "Artistic science game on soil, nutrient cycle, and climate change.", "detail": "Room-scale projection using Houdini simulation and AI procedural generation."},
+    {"title": "Arbnb by Carpet", "org": "Carnegie Mellon University", "role": "Producer / Design Director", "year": "2019", "category": "academic", "description": "ETC semester project exploring interactive augmented reality.", "detail": "Design direction and production for an interactive AR studio prototype."},
+    {"title": "Burnt Onion Studio", "org": "Carnegie Mellon University", "role": "Producer", "year": "2019", "category": "academic", "description": "Year-long game dev project modeled on AAA studio practices (Exodus).", "detail": "Full pre-production, Scrum, and team-scale game production.", "videos": [{"label": "Exodus Trailer ↗", "url": "https://www.youtube.com/watch?v=B53HRstQN_M"}]},
+    {"title": "Pupil", "org": "Carnegie Mellon University", "role": "Designer & Prototyper", "year": "2018", "category": "academic", "description": "AR applications for enhancing classroom learning.", "detail": "Playtested across five schools for classroom AR innovation.", "videos": [{"label": "Project Pupil Video ↗", "url": "https://www.youtube.com/watch?v=Tume9TIAGQY"}, {"label": "Playtesting Day ↗", "url": "https://www.youtube.com/watch?v=jF6WWiGbbA8"}]},
+    {"title": "NEO", "org": "Carnegie Mellon University + Princeton", "role": "Designer, Artist, Tester", "year": "2018", "category": "academic", "description": "Online crowd-sourcing PC game for mapping neural networks.", "detail": "Built with Princeton University and playtested with 200 players.", "videos": [{"label": "Project NEO Video ↗", "url": "https://www.youtube.com/watch?v=pnHaFoQWOGU"}]},
+    {"title": "Building Virtual Worlds (Rounds 0–5)", "org": "Carnegie Mellon University", "role": "Producer / Designer / Solo Dev", "year": "2018", "category": "bvw", "description": "Six two-week prototypes across CAVE, Oculus Touch, FOVE, HoloLens, and HTC Vive.", "detail": "Rapid interdisciplinary studio worlds at CMU's Entertainment Technology Center.", "videos": [
+      {"label": "R5 · HOME (CAVE) ↗", "url": "https://www.youtube.com/watch?v=VmVMNOdHuiY"},
+      {"label": "R4 · The Other Day (Oculus) ↗", "url": "https://www.youtube.com/watch?v=SVxwAUZltbw"},
+      {"label": "R3 · Personal Space Invaders (FOVE) ↗", "url": "https://www.youtube.com/watch?v=sl6iTXRPCsE"},
+      {"label": "R2 · Fantastic 4orest (HoloLens) ↗", "url": "https://www.youtube.com/watch?v=eQbWgO8dgSU"},
+      {"label": "R1 · For the Duck's Sake (Vive) ↗", "url": "https://www.youtube.com/watch?v=sTqRxe-06Oc"},
+      {"label": "R0 · Solo World ↗", "url": "https://www.youtube.com/watch?v=FdrHcK4r8VE"}
+    ]},
+    {"title": "2019 Pittsburgh Global Game Jam", "org": "Global Game Jam", "role": "Developer", "year": "2019", "category": "game-jam", "description": "48-hour game jam prototype (May I Please Go Home) built on site in Pittsburgh.", "detail": "Rapid end-to-end game design and engineering sprint with Burnt Onion Studio.", "videos": [{"label": "Gameplay Video ↗", "url": "https://www.youtube.com/watch?v=njQVck875y0"}]}
   ],
   "publications": [
     {
+      "venue": "AERA 2027 (Accepted)",
+      "year": "2027",
+      "award": "",
+      "title": "Designing Artificial Intelligence-Driven Game-Based Learning Assessment for Secondary School Students",
+      "authors": "Bryan Kim et al.",
+      "plainEnglish": "Explores how AI-driven stealth assessment inside educational games measures reasoning without breaking play."
+    },
+    {
+      "venue": "IEEE GEM 2026",
+      "year": "2026",
+      "award": "",
+      "title": "A Serious-Game Framework Fusing Progression and Emergence for Line-of-Balance Scheduling",
+      "authors": "Bryan Kim et al.",
+      "plainEnglish": "Shows how combining structured progression with emergent simulation mechanics teaches construction scheduling through play."
+    },
+    {
       "venue": "Meaningful XR 2026",
+      "year": "2026",
       "award": "",
       "title": "VR Wellness: Comparing Virtual Reality and Video Delivery of Brief Choreography-Based Wellness Sessions: A Study Design",
       "authors": "Bryan Kim; Uzo Nwankpa; Michael Bruner; Jinsil Hwaryoung Seo",
@@ -371,6 +255,7 @@
     },
     {
       "venue": "Meaningful XR 2026",
+      "year": "2026",
       "award": "",
       "title": "Creative Care: Enhancing Elderly Mental Health Through Immersive Memory Environments",
       "authors": "Kayley Vu; Lynn Kim; Bryan Kim; Jinsil Hwaryoung Seo; Brittany Garcia",
@@ -378,6 +263,7 @@
     },
     {
       "venue": "IEEE VR ReViSI 2026 Workshop",
+      "year": "2026",
       "award": "",
       "title": "Project Deep Dive: Investigating Audio-Visual Cue Design for Stress-Response Training in Underwater VR Environments",
       "authors": "Jong-In Lee; Brennan Porterfield Casey; Alfredo Castro-Rosas; Drew Turner; Daniel Nunez; Bryan Kim",
@@ -385,6 +271,7 @@
     },
     {
       "venue": "Meaningful Play 2024",
+      "year": "2024",
       "award": "",
       "title": "Game Mechanics and Aesthetics Design Framework in Digital Therapeutics for Stroke-related Visual Impairment",
       "authors": "Bryan Kim; Ye Chan Kim; Hyun Jin Shin; Jee-in Kim",
@@ -392,6 +279,7 @@
     },
     {
       "venue": "ACM GoodIT 2023",
+      "year": "2023",
       "award": "Best WIP Paper Award",
       "title": "Game-Driven Practices for Social Skills: Exploring Usability for Children with Autism Spectrum Disorder",
       "authors": "Bryan Kim; Ye Chan Kim; Jin Joo Son; Da-Yea Song; Ill Jin Lee; Jae Hyun Han; Doori Kim; Hee Jeong Yoo; Jee-In Kim",
@@ -399,6 +287,7 @@
     },
     {
       "venue": "IEEE GEM 2022",
+      "year": "2022",
       "award": "",
       "title": "Using Selective Simulation to Create Digital Therapeutics for Educating Social Skills to Children with High-Functioning ASD",
       "authors": "Bryan Kim",
@@ -406,6 +295,7 @@
     },
     {
       "venue": "ICCT 2022",
+      "year": "2022",
       "award": "",
       "title": "ASDCLAIMS: Twitter Dataset of Claims on Autism Spectrum Disorder",
       "authors": "Michelle Kim; Bryan Kim; Jung Hwan Kim; Jee-In Kim",
@@ -413,6 +303,7 @@
     },
     {
       "venue": "CHI PLAY 2019",
+      "year": "2019",
       "award": "",
       "title": "Game With A Purpose To Collect Home Audio Data",
       "authors": "Bryan Kim; Yi Cheng; Zixuan Li; Ruoxi Li; Chenchen Tan; Shuo Wang; Yifeng Shi; Jessica Hammer",
@@ -420,6 +311,7 @@
     },
     {
       "venue": "DKOU 2017",
+      "year": "2017",
       "award": "",
       "title": "MRI-based 3D Simulation of Transtrochanteric Anterior Rotational Osteotomy for Osteonecrosis of Femoral Head",
       "authors": "Jun-Young Kim; Jaeyeong Park; Bryan Kim; et al.",
@@ -433,61 +325,44 @@
     "Rensselaer Graduate Fellowship Award (2021)",
     "K-Unicorn Academy, Korea SMEs and Startups Agency (2021)"
   ],
+  "faqSchemaOnly": [
+    {
+      "q": "Who is Dr. Bryan Kim at Texas A&M University?",
+      "a": "Dr. Bryan Kim is a tenure-track Assistant Professor of Game Design in Texas A&M University's College of Performance, Visualization & Fine Arts (PVFA), Director of the Texas A&M Game Lab (tamu.games), Faculty Fellow at the Institute for Applied Creativity, and Core Faculty in the Ph.D. in Visual Computing & Interactive Media (VCIM)."
+    },
+    {
+      "q": "What game design courses does Dr. Bryan Kim teach at Texas A&M?",
+      "a": "Dr. Bryan Kim teaches VIST 205, VIST 305, VIST 405, VIST 386 (Game Design I), VIST 428 / VIZA 638 (Advanced Game Design), and VIST 487 / CSCE 443 (Game Development) at Texas A&M University."
+    },
+    {
+      "q": "What areas of game research does Dr. Bryan Kim specialize in?",
+      "a": "Serious games, therapeutic games and digital therapeutics, educational games, game design and development, XR/VR/MR game research, accessible and brain-computer interface (EEG/BCI) gaming including Think It Rover for Alzheimer's cognitive training, and AI in gaming."
+    }
+  ],
   "sortGame": {
     "buckets": [
       "Health & Therapy",
       "Game Production",
       "Academic Research"
     ],
+    "shortBuckets": [
+      "Health",
+      "Production",
+      "Research"
+    ],
     "tiles": [
-      [
-        "Eye Rehab",
-        0
-      ],
-      [
-        "Emotion Adventure",
-        0
-      ],
-      [
-        "Digital Therapeutics",
-        0
-      ],
-      [
-        "ASD Social Skills",
-        0
-      ],
-      [
-        "Fortnite",
-        1
-      ],
-      [
-        "Burnt Onion Studio",
-        1
-      ],
-      [
-        "Scrum & Standups",
-        1
-      ],
-      [
-        "Playtesting",
-        1
-      ],
-      [
-        "CHI PLAY",
-        2
-      ],
-      [
-        "Meaningful Play",
-        2
-      ],
-      [
-        "IEEE GEM",
-        2
-      ],
-      [
-        "Neural Networks",
-        2
-      ]
+      ["Think It Rover", 0],
+      ["Eye Rehab", 0],
+      ["Digital Therapeutics", 0],
+      ["Creative Care", 0],
+      ["Fortnite", 1],
+      ["Unreal Engine", 1],
+      ["Burnt Onion Studio", 1],
+      ["Playtesting", 1],
+      ["CHI PLAY", 2],
+      ["IEEE GEM", 2],
+      ["Critical Game Design", 2],
+      ["AI in Games", 2]
     ]
   }
 }
