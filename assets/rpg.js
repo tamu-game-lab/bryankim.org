@@ -332,8 +332,8 @@
     var panes = rootEl.querySelectorAll('[data-pane]');
     var focusBtns = rootEl.querySelectorAll('[data-rfocus]');
 
-    /* Top-level interaction mode: 'rpg' | 'ar' */
-    var imode = 'rpg';
+    /* Top-level interaction mode: 'ar' | 'rpg' (Spatial AR first) */
+    var imode = (rootEl.getAttribute('data-mode') === 'rpg') ? 'rpg' : 'ar';
     var avatarIdx = 0;
 
     /* RPG state */
@@ -346,7 +346,7 @@
     /* Two-Hand Rhythm-Arcade Spatial AR state */
     var arState = 'gate'; /* 'gate' | 'cam' | 'sim' */
     var arStream = null, arVideo = null, arLandmarker = null, arLastVideoTime = -1, arLastMpTs = 0;
-    var arModelLoading = false;
+    var arModelLoading = false, arStarting = false;
     var arLeftHand = {ok: false, cx: 270, cy: 264, angle: -0.6, thumb: null, index: null, middle: null, lm: null};
     var arRightHand = {ok: false, cx: 690, cy: 264, angle: -2.5, thumb: null, index: null, middle: null, lm: null};
     var arBothReady = false, arCalib = null;
@@ -504,7 +504,7 @@
         dust = [];
         if (exitBtn) exitBtn.hidden = false;
         if (warpsEl) warpsEl.hidden = true;
-        if (locEl) locEl.textContent = tw.name.toUpperCase() + ' · WALK TO ANY STATION';
+        if (locEl) locEl.textContent = tw.shortName.toUpperCase();
         if (dlg) dlg.hidden = false;
         renderTownDialogue(tw);
         setStation('info', false);
@@ -530,7 +530,7 @@
         dust = [];
         if (exitBtn) exitBtn.hidden = true;
         if (warpsEl) warpsEl.hidden = false;
-        if (locEl) locEl.textContent = 'OVERWORLD · GAME LAB HUB';
+        if (locEl) locEl.textContent = 'MAP';
         if (dlg) dlg.hidden = true;
       });
     }
@@ -564,19 +564,22 @@
       markDiscovered(tw);
       if (!arLaunchEl) return;
       arLaunchEl.style.setProperty('--tc', tw.col);
-      arLaunchEl.querySelector('.rpg-ar-launch-title').textContent = tw.shortName + '  ×  ' + fc.name;
-      arLaunchEl.querySelector('.rpg-ar-launch-line').textContent = tw.line;
+      var titleEl = arLaunchEl.querySelector('.rpg-ar-launch-title');
+      if (titleEl) titleEl.textContent = tw.shortName + '  ×  ' + fc.name;
+      var lineEl = arLaunchEl.querySelector('.rpg-ar-launch-line');
+      if (lineEl) lineEl.textContent = tw.line;
       arLaunchEl.querySelector('.rpg-ar-launch-links').innerHTML = tw.links.map(function(l, idx){
         return '<a class="' + (idx > 0 ? 'sec' : '') + '" href="' + l.url + '" target="_blank" rel="noopener">' + l.text + '</a>';
       }).join('');
       var subj = '[' + (opts.prefix || 'TAMU Game Lab') + ' · ' + tw.tag + ' · ' + fc.name + ']';
       var body = tw.greet + '\n\nFocus: ' + fc.name + '\nLink / Portfolio / CV: [optional]\n\nBest,\n[Your Name]';
-      arLaunchEl.querySelector('.rpg-ar-launch-subj').textContent = subj;
+      var subjEl = arLaunchEl.querySelector('.rpg-ar-launch-subj');
+      if (subjEl) subjEl.textContent = subj;
       arLaunchEl.querySelector('.rpg-ar-launch-mail').href = 'mailto:bryankim@tamu.edu?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
       var cp = arLaunchEl.querySelector('.rpg-ar-launch-copy');
       if (cp) cp.dataset.tpl = 'To: bryankim@tamu.edu\nSubject: ' + subj + '\n\n' + body;
       arLaunchEl.hidden = false;
-      if (locEl) locEl.textContent = 'COMBO LOCKED · ' + tw.shortName.toUpperCase() + ' × ' + fc.short;
+      if (locEl) locEl.textContent = 'LOCKED';
     }
 
     function resetARLaunch(){
@@ -588,14 +591,10 @@
       if (arLaunchEl) arLaunchEl.hidden = true;
       rootEl.setAttribute('data-scene', 'overworld');
       if (simBar) simBar.hidden = (arState !== 'sim');
-      if (locEl) {
-        locEl.textContent = arState === 'cam'
-          ? 'TWO-HAND AR · ROTATE BOTH WHEELS, THEN CLOSE HANDS'
-          : 'TWO-HAND SIM · DIAL BOTH WHEELS, THEN HOLD CLOSE HANDS';
-      }
+      if (locEl) locEl.textContent = arState === 'cam' ? 'LIVE AR' : 'SIM';
     }
 
-    function setInteractionMode(nextMode){
+    function setInteractionMode(nextMode, autoCam){
       if (nextMode !== 'rpg' && nextMode !== 'ar') return;
       imode = nextMode;
       rootEl.setAttribute('data-mode', imode);
@@ -612,10 +611,12 @@
           if (simBar) simBar.hidden = true;
           if (arLaunchEl) arLaunchEl.hidden = true;
           if (camStopBtn) camStopBtn.hidden = true;
-          if (locEl) locEl.textContent = 'SPATIAL AR · TWO-HAND RHYTHM WHEEL';
+          if (locEl) locEl.textContent = 'SPATIAL AR';
+          if (autoCam) startWebcamAR();
         }
       } else {
         stopCamera();
+        arStarting = false;
         arState = 'gate'; arLaunched = false; arLockFreeze = false; arCountdown = 0; arSimHolding = false;
         if (arGate) arGate.hidden = true;
         if (simBar) simBar.hidden = true;
@@ -626,34 +627,34 @@
           rootEl.setAttribute('data-scene', currentTown.id);
           if (exitBtn) exitBtn.hidden = false;
           if (warpsEl) warpsEl.hidden = true;
-          if (locEl) locEl.textContent = currentTown.name.toUpperCase() + ' · WALK TO ANY STATION';
+          if (locEl) locEl.textContent = currentTown.shortName.toUpperCase();
           if (dlg) dlg.hidden = false;
           renderTownDialogue(currentTown);
         } else {
           rootEl.setAttribute('data-scene', 'overworld');
           if (exitBtn) exitBtn.hidden = true;
           if (warpsEl) warpsEl.hidden = false;
-          if (locEl) locEl.textContent = 'OVERWORLD · GAME LAB HUB';
+          if (locEl) locEl.textContent = 'MAP';
           if (dlg) dlg.hidden = true;
         }
       }
     }
 
     function startWebcamAR(){
+      if (arStarting || arState === 'cam') return;
       if (arErrEl) { arErrEl.hidden = true; arErrEl.textContent = ''; }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        if (arErrEl) {
-          arErrEl.textContent = 'Webcam requires HTTPS or localhost. Use Interactive Sim below to try the full two-hand wheel flow.';
-          arErrEl.hidden = false;
-        }
+        if (arErrEl) { arErrEl.textContent = 'Camera unavailable — use Sim'; arErrEl.hidden = false; }
         return;
       }
-      if (arStartBtn) { arStartBtn.disabled = true; arStartBtn.textContent = 'Starting Camera…'; }
+      arStarting = true;
+      if (arStartBtn) { arStartBtn.disabled = true; arStartBtn.textContent = 'Camera…'; }
       navigator.mediaDevices.getUserMedia({
         video: {facingMode: 'user', width: {ideal: 960}, height: {ideal: 540}},
         audio: false
       }).then(function(stream){
-        if (arStartBtn) { arStartBtn.disabled = false; arStartBtn.textContent = 'Enable Webcam (2-Hand Tracking)'; }
+        arStarting = false;
+        if (arStartBtn) { arStartBtn.disabled = false; arStartBtn.textContent = 'Start Camera'; }
         if (imode !== 'ar') { stream.getTracks().forEach(function(tr){ tr.stop(); }); return; }
         arStream = stream;
         var v = document.createElement('video');
@@ -666,40 +667,40 @@
         if (simBar) simBar.hidden = true;
         if (arLaunchEl) arLaunchEl.hidden = true;
         if (camStopBtn) { camStopBtn.hidden = false; camStopBtn.textContent = 'Stop Camera'; }
-        if (locEl) locEl.textContent = 'LOADING 2-HAND TRACKER… SHOW BOTH HANDS';
+        if (locEl) locEl.textContent = 'LIVE AR';
         arModelLoading = true;
         loadHandLandmarker().then(function(hl){
           arModelLoading = false;
           if (hl && arState === 'cam') {
             arLandmarker = hl;
-            if (locEl) locEl.textContent = 'TWO-HAND AR · SHOW BOTH HANDS TO UNLOCK';
+            if (locEl) locEl.textContent = 'LIVE AR';
           } else if (arState === 'cam') {
-            if (locEl) locEl.textContent = 'HAND MODEL OFFLINE · TAP WHEELS OR TRY SIM';
+            if (locEl) locEl.textContent = 'TAP WHEELS';
           }
         });
       }).catch(function(){
-        if (arStartBtn) { arStartBtn.disabled = false; arStartBtn.textContent = 'Enable Webcam (2-Hand Tracking)'; }
-        if (arErrEl) {
-          arErrEl.textContent = 'Camera blocked or unavailable in this frame. Use Interactive Sim below to experience the two-hand wheels and 3-2-1 launch.';
-          arErrEl.hidden = false;
-        }
+        arStarting = false;
+        if (arStartBtn) { arStartBtn.disabled = false; arStartBtn.textContent = 'Start Camera'; }
+        if (arGate) arGate.hidden = false;
+        if (arErrEl) { arErrEl.textContent = 'Camera blocked — use Sim'; arErrEl.hidden = false; }
       });
     }
 
     function startSimAR(){
       stopCamera();
+      arStarting = false;
       arState = 'sim';
       arLaunched = false; arLockFreeze = false; arCountdown = 0; arSimHolding = false;
-      arSimWarmup = 0.01; /* brief bimanual calibration animation -> unlocks cleanly at 0.45s */
+      arSimWarmup = 0.01;
       if (arGate) arGate.hidden = true;
       if (arLaunchEl) arLaunchEl.hidden = true;
       if (simBar) simBar.hidden = false;
-      if (camStopBtn) { camStopBtn.hidden = false; camStopBtn.textContent = 'AR Options'; }
-      if (locEl) locEl.textContent = 'TWO-HAND SIM · DIAL BOTH WHEELS, THEN HOLD CLOSE HANDS';
+      if (camStopBtn) { camStopBtn.hidden = false; camStopBtn.textContent = 'Camera'; }
+      if (locEl) locEl.textContent = 'SIM';
     }
 
     /* Wire UI buttons */
-    modeBtns.forEach(function(b){ b.addEventListener('click', function(){ setInteractionMode(b.dataset.imode); }); });
+    modeBtns.forEach(function(b){ b.addEventListener('click', function(){ setInteractionMode(b.dataset.imode, b.dataset.imode === 'ar'); }); });
     if (charBtn) charBtn.addEventListener('click', function(){
       avatarIdx = (avatarIdx + 1) % AVATARS.length;
       charBtn.textContent = 'Avatar: ' + AVATARS[avatarIdx].label;
@@ -710,14 +711,23 @@
     if (arSimBtn) arSimBtn.addEventListener('click', startSimAR);
     if (arResetBtn) arResetBtn.addEventListener('click', resetARLaunch);
     if (camStopBtn) camStopBtn.addEventListener('click', function(){
+      if (arState === 'sim') {
+        arState = 'gate';
+        if (simBar) simBar.hidden = true;
+        if (camStopBtn) camStopBtn.hidden = true;
+        if (arGate) arGate.hidden = false;
+        startWebcamAR();
+        return;
+      }
       stopCamera();
+      arStarting = false;
       arState = 'gate'; arLaunched = false; arLockFreeze = false; arCountdown = 0; arSimHolding = false;
       rootEl.setAttribute('data-scene', 'overworld');
       if (arLaunchEl) arLaunchEl.hidden = true;
       if (simBar) simBar.hidden = true;
       if (arGate) arGate.hidden = false;
       if (camStopBtn) camStopBtn.hidden = true;
-      if (locEl) locEl.textContent = 'SPATIAL AR · TWO-HAND RHYTHM WHEEL';
+      if (locEl) locEl.textContent = 'SPATIAL AR';
     });
     simLeftBtns.forEach(function(b){
       b.addEventListener('click', function(){
@@ -749,7 +759,7 @@
     var arCopyBtn = rootEl.querySelector('.rpg-ar-launch-copy');
     if (arCopyBtn) arCopyBtn.addEventListener('click', function(){
       var txt = arCopyBtn.dataset.tpl || '';
-      var done = function(){ arCopyBtn.textContent = 'Copied!'; setTimeout(function(){ arCopyBtn.textContent = 'Copy Template'; }, 1800); };
+      var done = function(){ arCopyBtn.textContent = 'Copied!'; setTimeout(function(){ arCopyBtn.textContent = 'Copy'; }, 1800); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
     });
     window.addEventListener('pagehide', stopCamera);
@@ -1092,26 +1102,29 @@
     /* Draw finger-status header pill above Left & Right wheels */
     function drawFingerBadge(x, y, title, hand, accent){
       ctx.save();
-      var bw = 244, bh = 46;
-      ctx.fillStyle = hand.ok ? 'rgba(8, 18, 34, 0.88)' : 'rgba(8, 14, 26, 0.72)';
+      var bw = 228, bh = 44;
+      ctx.fillStyle = hand.ok ? 'rgba(8, 18, 34, 0.86)' : 'rgba(8, 14, 26, 0.68)';
       rr(ctx, x - bw * 0.5, y - bh * 0.5, bw, bh, 7); ctx.fill();
-      ctx.strokeStyle = hand.ok ? accent : 'rgba(148, 163, 184, 0.34)';
+      ctx.strokeStyle = hand.ok ? accent : 'rgba(148, 163, 184, 0.32)';
       ctx.lineWidth = hand.ok ? 1.8 : 1.1; ctx.stroke();
 
+      /* Status dot + concise header */
+      ctx.fillStyle = hand.ok ? '#34d399' : 'rgba(148, 163, 184, 0.45)';
+      ctx.beginPath(); ctx.arc(x - 62, y - 9, 3.8, 0, 6.28); ctx.fill();
       ctx.fillStyle = hand.ok ? '#ffffff' : '#94a3b8';
       ctx.font = '700 11.5px "Oswald","Arial Narrow",sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(title + (hand.ok ? '  ·  TRACKED ✓' : '  ·  WAITING'), x, y - 10);
+      ctx.fillText(title, x + 4, y - 9);
 
       var labels = ['THUMB', 'INDEX', 'MIDDLE'];
       for (var i = 0; i < 3; i++) {
-        var bx = x + (i - 1) * 76, by = y + 10;
+        var bx = x + (i - 1) * 72, by = y + 10;
         ctx.fillStyle = hand.ok ? accent : 'rgba(148, 163, 184, 0.35)';
-        ctx.beginPath(); ctx.arc(bx - 24, by, 4, 0, 6.28); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx - 22, by, 3.8, 0, 6.28); ctx.fill();
         ctx.fillStyle = hand.ok ? '#e0f2fe' : '#64748b';
         ctx.font = '700 9.5px "Oswald","Arial Narrow",sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText(labels[i], bx - 16, by + 0.5);
+        ctx.fillText(labels[i], bx - 14, by + 0.5);
       }
       ctx.restore();
     }
@@ -1309,10 +1322,6 @@
         ctx.beginPath(); ctx.arc(W * 0.5, 198, 42, 0, 6.28); ctx.stroke();
         ctx.beginPath(); ctx.arc(W * 0.5, 368, 108, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
-        ctx.font = '600 11px "Oswald","Arial Narrow",sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('LIVE WEBCAM MIRROR ZONE (YOU APPEAR HERE)', W * 0.5, 342);
         ctx.restore();
       }
 
@@ -1323,28 +1332,26 @@
       /* 3. Top Finger-Tracking Indicator Headers above each UI */
       var curTw = TOWNS[modIdx(arLeftTarget, TOWNS.length)];
       var curFc = FOCUSES[modIdx(arRightTarget, FOCUSES.length)];
-      drawFingerBadge(146, 38, 'LEFT HAND · SECTOR', arLeftHand, curTw.col);
-      drawFingerBadge(W - 146, 38, 'RIGHT HAND · INTEREST', arRightHand, '#38bdf8');
+      drawFingerBadge(146, 38, 'LEFT · SECTOR', arLeftHand, curTw.col);
+      drawFingerBadge(W - 146, 38, 'RIGHT · INTEREST', arRightHand, '#38bdf8');
 
       /* 4. Live Thumb-Index-Middle Triads drawn directly over both hands */
-      drawHandTriad(arLeftHand, 'LEFT', arLockFreeze ? '#ffa826' : curTw.col);
-      drawHandTriad(arRightHand, 'RIGHT', arLockFreeze ? '#ffa826' : '#38bdf8');
+      drawHandTriad(arLeftHand, 'L', arLockFreeze ? '#ffa826' : curTw.col);
+      drawHandTriad(arRightHand, 'R', arLockFreeze ? '#ffa826' : '#38bdf8');
 
-      /* 5. Top-Center Bimanual Calibration / Combo Status Pill */
-      if (!arLaunched) {
+      /* 5. Top-Center Concise Status Pill (only when camera or sim is active) */
+      if (!arLaunched && arState !== 'gate') {
         var topMsg, topStroke = 'rgba(56, 189, 248, 0.45)', topFg = '#e0f2fe';
         if (arState === 'cam' && arModelLoading) {
-          topMsg = 'LOADING MEDIAPIPE 2-HAND TRACKER…';
+          topMsg = 'TRACKER…';
         } else if (!arBothReady) {
-          topMsg = arLeftHand.ok
-            ? 'LEFT HAND LOCKED ✓ · RAISE RIGHT HAND TO UNLOCK'
-            : (arRightHand.ok ? 'RIGHT HAND LOCKED ✓ · RAISE LEFT HAND TO UNLOCK' : 'SHOW BOTH HANDS (THUMB · INDEX · MIDDLE) TO UNLOCK');
+          topMsg = arLeftHand.ok ? 'RAISE RIGHT HAND' : (arRightHand.ok ? 'RAISE LEFT HAND' : 'RAISE BOTH HANDS');
           topFg = '#fde68a'; topStroke = 'rgba(250, 204, 21, 0.5)';
         } else if (arLockFreeze) {
-          topMsg = 'ROTATION LOCKED · KEEP HANDS TOGETHER';
+          topMsg = 'LOCKED';
           topFg = '#ffa826'; topStroke = '#ffa826';
         } else {
-          topMsg = curTw.shortName.toUpperCase() + '  ×  ' + curFc.short + '   ·   BRING HANDS TOGETHER TO LAUNCH';
+          topMsg = curTw.shortName.toUpperCase() + '  ×  ' + curFc.short;
         }
         drawPill(W * 0.5, 38, topMsg, 'rgba(8, 16, 30, 0.9)', topFg, topStroke);
       }
@@ -1619,7 +1626,7 @@
         });
         if (!hasMoved) {
           var hpt = isoToScreen(player.gx, player.gy);
-          drawPill(hpt.x, hpt.y - 54 + Math.sin(t * 3.2) * 3, 'WALK OR TAP A TOWN · OR TRY SPATIAL AR ABOVE', '#14171f', '#ffa826', 'rgba(255,168,38,0.6)');
+          drawPill(hpt.x, hpt.y - 54 + Math.sin(t * 3.2) * 3, 'WASD / TAP', '#14171f', '#ffa826', 'rgba(255,168,38,0.6)');
         }
       } else if (currentTown) {
         STATIONS.forEach(function(st, idx){
@@ -1632,7 +1639,7 @@
             currentTown.col);
         });
         var expt = isoToScreen(EXIT_TILE.gx, EXIT_TILE.gy);
-        drawPill(expt.x, expt.y + 16, '▼ EXIT TO MAP', 'rgba(15,18,26,0.92)', '#ffffff', currentTown.col);
+        drawPill(expt.x, expt.y + 16, '▼ EXIT', 'rgba(15,18,26,0.92)', '#ffffff', currentTown.col);
       }
 
       if (wipe) {
@@ -1652,7 +1659,24 @@
     }
 
     updateCount();
+    setInteractionMode(imode, rootEl.dataset.rpgAutostart === '1');
     requestAnimationFrame(drawScene);
+
+    return {
+      activate: function(){
+        if (imode === 'ar' && arState === 'gate') startWebcamAR();
+      },
+      deactivate: function(){
+        stopCamera();
+        arStarting = false;
+        if (arState === 'cam') {
+          arState = 'gate';
+          if (arGate) arGate.hidden = false;
+          if (camStopBtn) camStopBtn.hidden = true;
+          if (locEl) locEl.textContent = 'SPATIAL AR';
+        }
+      }
+    };
   }
 
   window.initTamuRPG = initRPG;

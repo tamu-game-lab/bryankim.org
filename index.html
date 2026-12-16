@@ -371,17 +371,15 @@
   .rpg-viewport{position:relative;background:#121722}
   .rpg-canvas{display:block;width:100%;aspect-ratio:960 / 520;cursor:pointer;touch-action:manipulation}
   .rpg-canvas:focus{outline:none}
-  .rpg-ar-gate{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse 80% 70% at 50% 45%, rgba(12,24,44,.88), rgba(7,11,20,.96));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  .rpg-ar-card{max-width:520px;padding:24px 26px 22px;border-radius:8px;text-align:center;background:rgba(13,20,34,.94);color:#f1f5f9;border:1px solid rgba(56,189,248,.34);box-shadow:0 24px 56px rgba(0,0,0,.55)}
-  .rpg-ar-kicker{display:block;font-family:var(--display);font-weight:600;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#38bdf8}
-  .rpg-ar-card h3{margin-top:6px;font-family:var(--display);font-weight:600;font-size:1.45rem;letter-spacing:.04em;text-transform:uppercase;color:#ffffff}
-  .rpg-ar-card p{margin-top:9px;font-size:.9rem;line-height:1.55;color:#cbd5e1}
-  .rpg-ar-btns{margin-top:18px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+  .rpg-ar-gate{position:absolute;inset:0;z-index:5;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding:0 16px 22px}
+  .rpg-ar-gate[hidden]{display:none}
+  .rpg-ar-bar{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(8,16,30,.86);border:1px solid rgba(56,189,248,.38);box-shadow:0 14px 36px rgba(0,0,0,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .rpg-ar-btns{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px}
   .rpg-ar-start{background:#38bdf8;color:#08101e;border:0;cursor:pointer}
   .rpg-ar-start:hover{background:#7dd3fc}
   .rpg-ar-sim{color:#e2e8f0;border-color:rgba(255,255,255,.28)}
   .rpg-ar-sim:hover{border-color:#38bdf8;color:#fff}
-  .rpg-ar-err{margin-top:12px;font-size:.82rem;color:#fca5a5}
+  .rpg-ar-err{margin:0;font-size:.78rem;color:#fca5a5}
   .rpg-sim-bar{position:absolute;left:16px;right:16px;bottom:14px;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;border-radius:8px;background:rgba(8,16,30,.88);border:1px solid rgba(56,189,248,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .rpg-sim-grp{display:flex;align-items:center;gap:6px}
   .rpg-sim-lbl{font-family:var(--display);font-size:.73rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8}
@@ -735,29 +733,27 @@
     </div>
   </section>
 
-  <!-- CONNECT: DUAL-MODE RPG & SPATIAL AR FINALE -->
+  <!-- CONNECT: DUAL-MODE SPATIAL AR & RPG FINALE -->
   <section class="page" id="page-contact" aria-labelledby="t-contact">
-    <div class="wrap page-head" style="padding-bottom:18px">
-      <span class="kicker">Choose Your Interaction Mode · +15 XP per District</span>
+    <div class="wrap page-head" style="padding-bottom:14px">
       <h2 class="page-title" id="t-contact" tabindex="-1">Choose Your Path</h2>
       <div class="rule"></div>
-      <p class="tag">Explore the <strong>RPG</strong> (WASD / tap) or switch to <strong>Spatial AR (Webcam)</strong> to dial your Sector &amp; Interest with both hands.</p>
     </div>
     <div class="wrap">
       <div class="rpg-shell">
-        <div class="rpg-frame" id="bk-rpg" data-rpg data-rpg-manual="1" data-rpg-prefix="bryankim.org" data-scene="overworld" data-mode="rpg">
+        <div class="rpg-frame" id="bk-rpg" data-rpg data-rpg-manual="1" data-rpg-prefix="bryankim.org" data-scene="overworld" data-mode="ar">
           <div class="rpg-hud">
             <div class="rpg-hud-left">
               <div class="rpg-mode-sw" role="group" aria-label="Interaction mode">
-                <button type="button" class="rpg-mode-btn" data-imode="rpg" aria-pressed="true">RPG</button>
-                <button type="button" class="rpg-mode-btn" data-imode="ar" aria-pressed="false">Spatial AR (Webcam)</button>
+                <button type="button" class="rpg-mode-btn" data-imode="ar" aria-pressed="true">Spatial AR</button>
+                <button type="button" class="rpg-mode-btn" data-imode="rpg" aria-pressed="false">RPG</button>
               </div>
-              <button type="button" class="rpg-char-btn" title="Switch RPG character">Avatar: Explorer</button>
+              <button type="button" class="rpg-char-btn" title="Switch RPG character" hidden>Avatar: Explorer</button>
               <button type="button" class="rpg-exit" hidden>&#8592; Map</button>
-              <span class="rpg-loc">OVERWORLD · GAME LAB HUB</span>
+              <span class="rpg-loc">SPATIAL AR</span>
             </div>
             <div class="rpg-hud-right">
-              <div class="rpg-warps" role="group" aria-label="Enter a town">
+              <div class="rpg-warps" role="group" aria-label="Enter a town" hidden>
                 <button type="button" class="rpg-warp" data-warp="highschool" style="--tc:#c94a38"><i></i>High School</button>
                 <button type="button" class="rpg-warp" data-warp="tamu" style="--tc:#c43c3c"><i></i>Texas A&amp;M</button>
                 <button type="button" class="rpg-warp" data-warp="phd" style="--tc:#38bdf8"><i></i>Ph.D. City</button>
@@ -768,47 +764,39 @@
             </div>
           </div>
           <div class="rpg-viewport">
-            <canvas class="rpg-canvas" tabindex="0" role="application" aria-label="Interactive Choose Your Path world supporting RPG exploration and Two-Hand Spatial AR webcam tracking"></canvas>
-            <div class="rpg-ar-gate" hidden>
-              <div class="rpg-ar-card">
-                <span class="rpg-ar-kicker">Embodied Interaction · Two-Hand Rhythm Wheel</span>
-                <h3>Spatial Hand AR Interface</h3>
-                <p>See yourself live in the center. Raise <strong>both hands</strong> (thumb, index &amp; middle) to unlock the rotating <strong>Left Sector</strong> and <strong>Right Interest</strong> wheels. Rotate each hand to choose, then bring both hands together for <strong>3 · 2 · 1</strong> to launch your links. Runs 100% locally in your browser.</p>
+            <canvas class="rpg-canvas" tabindex="0" role="application" aria-label="Choose Your Path: Spatial AR and RPG"></canvas>
+            <div class="rpg-ar-gate">
+              <div class="rpg-ar-bar">
                 <div class="rpg-ar-btns">
-                  <button type="button" class="rpg-act-pri rpg-ar-start">Enable Webcam (2-Hand Tracking)</button>
-                  <button type="button" class="rpg-act-sec rpg-ar-sim">Try Interactive Sim (No Camera)</button>
+                  <button type="button" class="rpg-act-pri rpg-ar-start">Start Camera</button>
+                  <button type="button" class="rpg-act-sec rpg-ar-sim">Sim</button>
                 </div>
                 <p class="rpg-ar-err" hidden></p>
               </div>
             </div>
             <div class="rpg-sim-bar" hidden>
               <div class="rpg-sim-grp">
-                <span class="rpg-sim-lbl">Left · Sector</span>
+                <span class="rpg-sim-lbl">Sector</span>
                 <button type="button" class="rpg-sim-btn" data-sim-l="-1" aria-label="Previous sector">&#9650;</button>
                 <button type="button" class="rpg-sim-btn" data-sim-l="1" aria-label="Next sector">&#9660;</button>
               </div>
-              <button type="button" class="rpg-sim-clap">Hold: Close Hands Together (3·2·1)</button>
+              <button type="button" class="rpg-sim-clap">Hold: Close Hands</button>
               <div class="rpg-sim-grp">
-                <span class="rpg-sim-lbl">Right · Interest</span>
+                <span class="rpg-sim-lbl">Interest</span>
                 <button type="button" class="rpg-sim-btn" data-sim-r="-1" aria-label="Previous interest">&#9650;</button>
                 <button type="button" class="rpg-sim-btn" data-sim-r="1" aria-label="Next interest">&#9660;</button>
               </div>
             </div>
             <div class="rpg-ar-launch" hidden>
               <div class="rpg-ar-launch-top">
-                <div>
-                  <span class="rpg-ar-launch-kicker">Locked Combo · Ready to Launch</span>
-                  <strong class="rpg-ar-launch-title"></strong>
-                </div>
-                <button type="button" class="rpg-ar-launch-reset">&#8634; Dial Another</button>
+                <strong class="rpg-ar-launch-title"></strong>
+                <button type="button" class="rpg-ar-launch-reset">&#8634; Again</button>
               </div>
-              <p class="rpg-ar-launch-line"></p>
               <div class="rpg-ar-launch-links"></div>
               <div class="rpg-ar-launch-foot">
-                <span class="rpg-ar-launch-subj"></span>
                 <div class="rpg-actions">
-                  <a class="rpg-act-pri rpg-ar-launch-mail" href="mailto:bryankim@tamu.edu">Open Email Draft</a>
-                  <button type="button" class="rpg-act-sec rpg-ar-launch-copy">Copy Template</button>
+                  <a class="rpg-act-pri rpg-ar-launch-mail" href="mailto:bryankim@tamu.edu">Email</a>
+                  <button type="button" class="rpg-act-sec rpg-ar-launch-copy">Copy</button>
                 </div>
               </div>
             </div>
@@ -1343,6 +1331,7 @@
   function parse(h){ var p = String(h || '').replace(/^#/, '').split('/'); return {page: PAGES.indexOf(p[0]) >= 0 ? p[0] : 'home', item: p[1] || ''}; }
   function hashOf(r){ return '#' + r.page + (r.item ? '/' + r.item : ''); }
   var current = null;
+  var rpgApi = null;
   function tabOf(page){ return d.querySelector('.nav a[data-route="' + page + '"]'); }
   function mark(page){ var a = tabOf(page); if (a && !(current && current.page === page)) a.classList.add('fresh'); }
   function render(r, focus){
@@ -1352,8 +1341,9 @@
     PAGES.forEach(function(p){ $('page-' + p).classList.toggle('active', p === r.page); });
     [].forEach.call(d.querySelectorAll('.nav a'), function(a){ if (a.getAttribute('data-route') === r.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     var tab = tabOf(r.page); if (tab) tab.classList.remove('fresh');
-    if (changed) { hush(); W.scrollTo(0, 0); lastY = 0; pauseAll(); if (from === 'play') sort.leave(); }
+    if (changed) { hush(); W.scrollTo(0, 0); lastY = 0; pauseAll(); if (from === 'play') sort.leave(); if (from === 'contact' && rpgApi) rpgApi.deactivate(); }
     if (r.page === 'home') syncStrip();
+    if (changed && r.page === 'contact' && rpgApi) rpgApi.activate();
     if (focus && changed) { var t = $('t-' + r.page); if (t) t.focus({preventScroll:true}); }
     if (!S.tabs[r.page]) { S.tabs[r.page] = 1; if (live && tab) gainAt(XP.tab, tab); else gain(XP.tab); }
     if (r.page === 'projects') { if (r.item && byId[r.item]) openProject(r.item, true); else { closeProject(false); playActive(); } }
@@ -1707,9 +1697,9 @@
     return {setup:setup, leave:leave, playing:function(){ return !!run; }};
   })();
 
-  /* ---------- 4-Town RPG Connect Finale wired to XP ---------- */
+  /* ---------- Dual-Mode Spatial AR & RPG Connect Finale wired to XP ---------- */
   if (window.initTamuRPG && $('bk-rpg')) {
-    window.initTamuRPG($('bk-rpg'), {
+    rpgApi = window.initTamuRPG($('bk-rpg'), {
       prefix: 'bryankim.org',
       onDiscover: function(townId, x, y){
         if (!S.towns[townId]) {
