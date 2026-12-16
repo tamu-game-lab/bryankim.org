@@ -11,11 +11,12 @@
   "tags": [
     "Game Design & Development",
     "Serious Games",
+    "Social AI in Games",
     "Therapeutic Games",
     "Educational Games",
-    "XR Research",
+    "XR & Embodied Interaction",
     "Accessible & BCI Gaming",
-    "AI in Gaming"
+    "AI in Games"
   ],
   "bio": "Tenure-track Assistant Professor of Game Design at Texas A&M University (PVFA), Director of the Texas A&M Game Lab, Faculty Fellow at the Institute for Applied Creativity, and Core Faculty in the VCIM Ph.D. program. I earned my Ph.D. in Critical Game Design from Rensselaer Polytechnic Institute—the first Ph.D.-granting program in the field in the United States—following CMU's ETC, Fortnite production at Epic Games, and founding MeDKit.",
   "links": {
@@ -82,12 +83,12 @@
   "lab": {
     "name": "Texas A&M Game Lab",
     "url": "https://tamu.games/",
-    "description": "Working prototypes evaluated with real users across serious games, digital therapeutics, educational games, XR, accessible BCI gaming, and AI in games.",
+    "description": "Working prototypes evaluated with real users across serious games, social AI in games, digital therapeutics, educational games, embodied XR, and accessible BCI gaming.",
     "focusAreas": [
       "Serious & therapeutic games",
-      "Alzheimer's & accessible BCI gaming",
-      "XR / VR / MR prototypes",
-      "Educational games & AI assessment"
+      "Game design & social AI in games",
+      "XR & embodied interaction",
+      "Alzheimer's & accessible BCI gaming"
     ],
     "projects": [
       {

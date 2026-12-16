@@ -7,7 +7,7 @@
 - **Lab & Fellowships**: Director, Texas A&M Game Lab (https://tamu.games/); Faculty Fellow, Institute for Applied Creativity (IAC); Core Faculty, Ph.D. in Visual Computing & Interactive Media (VCIM)
 - **Education**: Ph.D. in Critical Game Design, Rensselaer Polytechnic Institute (first Ph.D.-granting program in Critical Game Design in the United States); M.E.T., Carnegie Mellon University Entertainment Technology Center; B.S., Purdue University
 - **Industry**: Former Fortnite Battle Royale Producer at Epic Games; Founder & CEO of MeDKit
-- **Research Expertise**: Game Design & Development, Serious Games, Therapeutic Games / Digital Therapeutics, Educational Games, XR Game Research, Accessible & Brain-Computer Interface (EEG/BCI) Gaming, Alzheimer's Cognitive Training Games, AI in Gaming
+- **Research Expertise**: Game Design & Development, Serious Games, Social AI in Games, Therapeutic Games / Digital Therapeutics, Educational Games, XR Game Research & Embodied Interaction, Accessible & Brain-Computer Interface (EEG/BCI) Gaming, Alzheimer's Cognitive Training Games, AI in Games
 
 ## TAMU Courses Taught
 - VIST 205: Visualization Studio I

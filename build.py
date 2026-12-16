@@ -53,15 +53,17 @@ def build_jsonld():
                     "Game Design",
                     "Game Design and Development",
                     "Serious Games",
+                    "Social AI in Games",
                     "Therapeutic Games",
                     "Digital Therapeutics",
                     "Educational Games",
                     "XR Game Research",
                     "Extended Reality",
+                    "Embodied Interaction",
                     "Accessible Gaming",
                     "Brain-Computer Interface Games",
                     "Alzheimer's Cognitive Training Games",
-                    "AI in Gaming",
+                    "AI in Games",
                     "Human-Computer Interaction"
                 ],
                 "sameAs": [
@@ -179,7 +181,7 @@ def build_index():
     pre = build_prerendered_sections()
     jsonld = build_jsonld()
     data_blob = json.dumps(D, ensure_ascii=False)
-    focuses = ["Game Design & Dev", "Think It Rover / BCI", "Therapeutic Games", "XR & Accessibility", "Educational & AI"]
+    focuses = ["Game Design & Dev", "Social AI in Games", "Serious & Therapeutic Games", "XR & Embodied Interaction", "Think It Rover / BCI"]
     rpg_focus_html = "".join(
         f'<button type="button" class="rpg-chip" data-rfocus="{esc(f)}" aria-pressed="{"true" if i==0 else "false"}">{esc(f)}</button>'
         for i, f in enumerate(focuses)
@@ -191,8 +193,8 @@ def build_index():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bryan Kim — Game Design Professor at Texas A&amp;M University | TAMU Game Lab</title>
-<meta name="description" content="Dr. Bryan Kim is a tenure-track Assistant Professor of Game Design at Texas A&amp;M University (PVFA), Director of the Texas A&amp;M Game Lab (tamu.games), and Ph.D. in Critical Game Design from RPI (first U.S. program). Serious games, digital therapeutics, XR, accessible BCI gaming, and AI in games.">
-<meta name="keywords" content="Bryan Kim, Texas A&amp;M game design professor, TAMU game design, Texas A&amp;M Game Lab, Critical Game Design PhD, serious games, therapeutic games, digital therapeutics, educational games, XR game research, accessibility gaming, AI in gaming, Think It Rover">
+<meta name="description" content="Dr. Bryan Kim is a tenure-track Assistant Professor of Game Design at Texas A&amp;M University (PVFA), Director of the Texas A&amp;M Game Lab (tamu.games), and Ph.D. in Critical Game Design from RPI (first U.S. program). Serious games, social AI in games, digital therapeutics, embodied XR, and accessible BCI gaming.">
+<meta name="keywords" content="Bryan Kim, Texas A&amp;M game design professor, TAMU game design, Texas A&amp;M Game Lab, Critical Game Design PhD, serious games, social AI in games, therapeutic games, digital therapeutics, educational games, XR game research, embodied interaction, accessibility gaming, AI in games, Think It Rover">
 <link rel="canonical" href="https://bryankim.org/">
 <meta property="og:site_name" content="Dr. Bryan Kim · Texas A&amp;M University">
 <meta property="og:title" content="Bryan Kim — Game Design Professor at Texas A&amp;M University | TAMU Game Lab">
@@ -536,7 +538,17 @@ def build_index():
   .rpg-frame[data-scene="tamu"] .rpg-hud{{background:#500000}}
   .rpg-frame[data-scene="phd"] .rpg-hud{{background:#0b1326;border-bottom-color:rgba(56,189,248,.3)}}
   .rpg-frame[data-scene="collab"] .rpg-hud{{background:#1b1917;border-bottom-color:rgba(245,158,11,.35)}}
-  .rpg-hud-left,.rpg-hud-right{{display:flex;align-items:center;gap:10px;flex-wrap:wrap}}
+  .rpg-hud-left,.rpg-hud-right{{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}}
+  .rpg-mode-sw{{display:inline-flex;align-items:center;padding:2px;border-radius:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}}
+  .rpg-mode-btn{{appearance:none;padding:4px 10px;border:0;border-radius:3px;cursor:pointer;background:transparent;color:rgba(245,240,230,.72);font-family:var(--display);font-weight:600;font-size:.73rem;letter-spacing:.09em;text-transform:uppercase;transition:background-color 150ms,color 150ms}}
+  .rpg-mode-btn:hover{{color:#fff}}
+  .rpg-mode-btn[aria-pressed="true"]{{background:#ffffff;color:var(--ink)}}
+  .rpg-frame[data-mode="ar"] .rpg-hud{{background:#09111f;border-bottom-color:rgba(56,189,248,.32)}}
+  .rpg-frame[data-mode="ar"] .rpg-mode-btn[data-imode="ar"][aria-pressed="true"]{{background:#38bdf8;color:#08101e}}
+  .rpg-char-btn{{appearance:none;padding:4px 10px;border:1px solid rgba(255,255,255,.22);border-radius:4px;background:rgba(255,255,255,.07);color:#f5f0e6;cursor:pointer;font-family:var(--display);font-weight:500;font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;transition:background-color 150ms,border-color 150ms}}
+  .rpg-char-btn:hover{{background:rgba(255,255,255,.16);border-color:#ffa826;color:#fff}}
+  .rpg-cam-stop{{appearance:none;padding:4px 10px;border:1px solid rgba(248,113,113,.55);border-radius:4px;background:rgba(220,38,38,.22);color:#fecaca;cursor:pointer;font-family:var(--display);font-weight:600;font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;transition:background-color 150ms,border-color 150ms}}
+  .rpg-cam-stop:hover{{background:rgba(220,38,38,.45);border-color:#f87171;color:#fff}}
   .rpg-loc{{font-size:.82rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#f5f0e6}}
   .rpg-exit{{appearance:none;padding:4px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-family:var(--display);font-weight:600;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;transition:background-color 150ms,border-color 150ms}}
   .rpg-exit:hover{{background:rgba(255,255,255,.24);border-color:#fff}}
@@ -545,11 +557,48 @@ def build_index():
   .rpg-warp i{{width:7px;height:7px;border-radius:50%;background:var(--tc,#ffa826);flex:none}}
   .rpg-warp:hover,.rpg-warp.is-visited{{border-color:var(--tc,#ffa826);background:rgba(255,255,255,.16)}}
   .rpg-count{{padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.75rem;font-weight:600;letter-spacing:.08em;color:#ffa826;font-variant-numeric:tabular-nums}}
-  .rpg-viewport{{position:relative;background:#141210}}
+  .rpg-viewport{{position:relative;background:#121722}}
   .rpg-canvas{{display:block;width:100%;aspect-ratio:960 / 520;cursor:pointer;touch-action:manipulation}}
   .rpg-canvas:focus{{outline:none}}
+  .rpg-ar-gate{{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse 80% 70% at 50% 45%, rgba(12,24,44,.88), rgba(7,11,20,.96));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}}
+  .rpg-ar-card{{max-width:520px;padding:24px 26px 22px;border-radius:8px;text-align:center;background:rgba(13,20,34,.94);color:#f1f5f9;border:1px solid rgba(56,189,248,.34);box-shadow:0 24px 56px rgba(0,0,0,.55)}}
+  .rpg-ar-kicker{{display:block;font-family:var(--display);font-weight:600;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#38bdf8}}
+  .rpg-ar-card h3{{margin-top:6px;font-family:var(--display);font-weight:600;font-size:1.45rem;letter-spacing:.04em;text-transform:uppercase;color:#ffffff}}
+  .rpg-ar-card p{{margin-top:9px;font-size:.9rem;line-height:1.55;color:#cbd5e1}}
+  .rpg-ar-btns{{margin-top:18px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}}
+  .rpg-ar-start{{background:#38bdf8;color:#08101e;border:0;cursor:pointer}}
+  .rpg-ar-start:hover{{background:#7dd3fc}}
+  .rpg-ar-sim{{color:#e2e8f0;border-color:rgba(255,255,255,.28)}}
+  .rpg-ar-sim:hover{{border-color:#38bdf8;color:#fff}}
+  .rpg-ar-err{{margin-top:12px;font-size:.82rem;color:#fca5a5}}
+  .rpg-sim-bar{{position:absolute;left:16px;right:16px;bottom:14px;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;border-radius:8px;background:rgba(8,16,30,.88);border:1px solid rgba(56,189,248,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+  .rpg-sim-grp{{display:flex;align-items:center;gap:6px}}
+  .rpg-sim-lbl{{font-family:var(--display);font-size:.73rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8}}
+  .rpg-sim-btn{{appearance:none;width:28px;height:28px;border-radius:4px;cursor:pointer;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:#e0f2fe;font-size:.7rem;display:grid;place-items:center;transition:background-color 140ms,border-color 140ms}}
+  .rpg-sim-btn:hover{{background:#38bdf8;color:#08101e}}
+  .rpg-sim-clap{{appearance:none;padding:7px 18px;border-radius:5px;border:1.5px solid #ffa826;cursor:pointer;background:rgba(255,168,38,.18);color:#ffe8c2;user-select:none;-webkit-user-select:none;touch-action:none;font-family:var(--display);font-weight:700;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;transition:background-color 140ms,color 140ms,transform 120ms}}
+  .rpg-sim-clap:hover{{background:rgba(255,168,38,.32);color:#fff}}
+  .rpg-sim-clap.is-holding,.rpg-sim-clap:active{{background:#ffa826;color:#08101e;transform:scale(.97)}}
+  .rpg-ar-launch{{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;width:min(540px, calc(100% - 36px));padding:20px 22px 18px;border-radius:10px;background:rgba(8,15,28,.94);color:#f8fafc;border:1.5px solid var(--tc,#38bdf8);box-shadow:0 24px 64px rgba(0,0,0,.68);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:rpg-pop 240ms var(--ease-out)}}
+  @keyframes rpg-pop{{from{{opacity:0;transform:translate(-50%,-46%) scale(.95)}}to{{opacity:1;transform:translate(-50%,-50%) scale(1)}}}}
+  .rpg-ar-launch-top{{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}}
+  .rpg-ar-launch-kicker{{display:block;font-family:var(--display);font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--tc,#38bdf8)}}
+  .rpg-ar-launch-title{{display:block;margin-top:2px;font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff}}
+  .rpg-ar-launch-reset{{appearance:none;padding:5px 11px;border-radius:4px;cursor:pointer;flex:none;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#e2e8f0;font-family:var(--display);font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}}
+  .rpg-ar-launch-reset:hover{{border-color:#38bdf8;color:#fff;background:rgba(56,189,248,.18)}}
+  .rpg-ar-launch-line{{margin-top:10px;font-size:.9rem;line-height:1.5;color:#cbd5e1}}
+  .rpg-ar-launch-links{{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}}
+  .rpg-ar-launch-links a{{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:5px;background:var(--tc,#38bdf8);color:#ffffff;text-decoration:none;font-family:var(--display);font-weight:700;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;transition:filter 140ms,transform 140ms}}
+  .rpg-frame[data-scene="phd"] .rpg-ar-launch-links a,.rpg-frame[data-scene="collab"] .rpg-ar-launch-links a{{color:#08101e}}
+  .rpg-ar-launch-links a:hover{{filter:brightness(1.12);transform:translateY(-1px)}}
+  .rpg-ar-launch-links a.sec{{background:rgba(255,255,255,.1);color:#fff !important;border:1px solid rgba(255,255,255,.28)}}
+  .rpg-ar-launch-links a.sec:hover{{border-color:#fff;background:rgba(255,255,255,.18)}}
+  .rpg-ar-launch-foot{{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}}
+  .rpg-ar-launch-subj{{font-family:var(--display);font-size:.76rem;letter-spacing:.05em;color:#94a3b8;word-break:break-word}}
+  .rpg-ar-launch-mail{{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32)}}
+  .rpg-ar-launch-mail:hover{{background:#fff;color:#08101e}}
   .rpg-dlg{{position:absolute;left:16px;right:16px;bottom:14px;z-index:4;padding:12px 16px 13px;border-radius:10px;background:rgba(255,253,248,.96);color:var(--ink);border:2px solid var(--tc,var(--accent));box-shadow:0 12px 28px rgba(0,0,0,.24)}}
-  .rpg-frame[data-scene="phd"] .rpg-dlg,.rpg-frame[data-scene="collab"] .rpg-dlg{{background:rgba(13,18,30,.94);color:#f8fafc;box-shadow:0 14px 32px rgba(0,0,0,.5)}}
+  .rpg-frame[data-scene="phd"] .rpg-dlg,.rpg-frame[data-scene="collab"] .rpg-dlg,.rpg-frame[data-mode="ar"] .rpg-dlg{{background:rgba(10,16,28,.92);color:#f8fafc;border-color:rgba(56,189,248,.35);border-left:4px solid var(--tc,#38bdf8);box-shadow:0 14px 32px rgba(0,0,0,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
   .rpg-dlg-top{{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap}}
   .rpg-dlg-title{{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}}
   .rpg-dlg-kicker{{font-family:var(--display);font-weight:600;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--tc,var(--accent))}}
@@ -875,34 +924,83 @@ def build_index():
     </div>
   </section>
 
-  <!-- CONNECT: 4-TOWN RPG OVERWORLD FINALE -->
+  <!-- CONNECT: DUAL-MODE RPG & SPATIAL AR FINALE -->
   <section class="page" id="page-contact" aria-labelledby="t-contact">
     <div class="wrap page-head" style="padding-bottom:18px">
-      <span class="kicker">Interactive Overworld · +15 XP per Town</span>
+      <span class="kicker">Choose Your Interaction Mode · +15 XP per District</span>
       <h2 class="page-title" id="t-contact" tabindex="-1">Choose Your Path</h2>
       <div class="rule"></div>
-      <p class="tag">Walk into a town with <strong>WASD</strong>, arrows, or tap.</p>
+      <p class="tag">Explore the <strong>RPG</strong> (WASD / tap) or switch to <strong>Spatial AR (Webcam)</strong> to dial your Sector &amp; Interest with both hands.</p>
     </div>
     <div class="wrap">
       <div class="rpg-shell">
-        <div class="rpg-frame" id="bk-rpg" data-rpg data-rpg-manual="1" data-rpg-prefix="bryankim.org" data-scene="overworld">
+        <div class="rpg-frame" id="bk-rpg" data-rpg data-rpg-manual="1" data-rpg-prefix="bryankim.org" data-scene="overworld" data-mode="rpg">
           <div class="rpg-hud">
             <div class="rpg-hud-left">
+              <div class="rpg-mode-sw" role="group" aria-label="Interaction mode">
+                <button type="button" class="rpg-mode-btn" data-imode="rpg" aria-pressed="true">RPG</button>
+                <button type="button" class="rpg-mode-btn" data-imode="ar" aria-pressed="false">Spatial AR (Webcam)</button>
+              </div>
+              <button type="button" class="rpg-char-btn" title="Switch RPG character">Avatar: Explorer</button>
               <button type="button" class="rpg-exit" hidden>&#8592; Map</button>
               <span class="rpg-loc">OVERWORLD · GAME LAB HUB</span>
             </div>
             <div class="rpg-hud-right">
               <div class="rpg-warps" role="group" aria-label="Enter a town">
                 <button type="button" class="rpg-warp" data-warp="highschool" style="--tc:#c94a38"><i></i>High School</button>
-                <button type="button" class="rpg-warp" data-warp="tamu" style="--tc:#500000"><i></i>Texas A&amp;M</button>
+                <button type="button" class="rpg-warp" data-warp="tamu" style="--tc:#c43c3c"><i></i>Texas A&amp;M</button>
                 <button type="button" class="rpg-warp" data-warp="phd" style="--tc:#38bdf8"><i></i>Ph.D. City</button>
                 <button type="button" class="rpg-warp" data-warp="collab" style="--tc:#f59e0b"><i></i>Foundry</button>
               </div>
+              <button type="button" class="rpg-cam-stop" hidden>Stop Camera</button>
               <span class="rpg-count" aria-live="polite">0/4</span>
             </div>
           </div>
           <div class="rpg-viewport">
-            <canvas class="rpg-canvas" tabindex="0" role="application" aria-label="Interactive top-down 4-town overworld: High School, Texas A&amp;M, Ph.D. City, and Collaborator Foundry"></canvas>
+            <canvas class="rpg-canvas" tabindex="0" role="application" aria-label="Interactive Choose Your Path world supporting RPG exploration and Two-Hand Spatial AR webcam tracking"></canvas>
+            <div class="rpg-ar-gate" hidden>
+              <div class="rpg-ar-card">
+                <span class="rpg-ar-kicker">Embodied Interaction · Two-Hand Rhythm Wheel</span>
+                <h3>Spatial Hand AR Interface</h3>
+                <p>See yourself live in the center. Raise <strong>both hands</strong> (thumb, index &amp; middle) to unlock the rotating <strong>Left Sector</strong> and <strong>Right Interest</strong> wheels. Rotate each hand to choose, then bring both hands together for <strong>3 · 2 · 1</strong> to launch your links. Runs 100% locally in your browser.</p>
+                <div class="rpg-ar-btns">
+                  <button type="button" class="rpg-act-pri rpg-ar-start">Enable Webcam (2-Hand Tracking)</button>
+                  <button type="button" class="rpg-act-sec rpg-ar-sim">Try Interactive Sim (No Camera)</button>
+                </div>
+                <p class="rpg-ar-err" hidden></p>
+              </div>
+            </div>
+            <div class="rpg-sim-bar" hidden>
+              <div class="rpg-sim-grp">
+                <span class="rpg-sim-lbl">Left · Sector</span>
+                <button type="button" class="rpg-sim-btn" data-sim-l="-1" aria-label="Previous sector">&#9650;</button>
+                <button type="button" class="rpg-sim-btn" data-sim-l="1" aria-label="Next sector">&#9660;</button>
+              </div>
+              <button type="button" class="rpg-sim-clap">Hold: Close Hands Together (3·2·1)</button>
+              <div class="rpg-sim-grp">
+                <span class="rpg-sim-lbl">Right · Interest</span>
+                <button type="button" class="rpg-sim-btn" data-sim-r="-1" aria-label="Previous interest">&#9650;</button>
+                <button type="button" class="rpg-sim-btn" data-sim-r="1" aria-label="Next interest">&#9660;</button>
+              </div>
+            </div>
+            <div class="rpg-ar-launch" hidden>
+              <div class="rpg-ar-launch-top">
+                <div>
+                  <span class="rpg-ar-launch-kicker">Locked Combo · Ready to Launch</span>
+                  <strong class="rpg-ar-launch-title"></strong>
+                </div>
+                <button type="button" class="rpg-ar-launch-reset">&#8634; Dial Another</button>
+              </div>
+              <p class="rpg-ar-launch-line"></p>
+              <div class="rpg-ar-launch-links"></div>
+              <div class="rpg-ar-launch-foot">
+                <span class="rpg-ar-launch-subj"></span>
+                <div class="rpg-actions">
+                  <a class="rpg-act-pri rpg-ar-launch-mail" href="mailto:bryankim@tamu.edu">Open Email Draft</a>
+                  <button type="button" class="rpg-act-sec rpg-ar-launch-copy">Copy Template</button>
+                </div>
+              </div>
+            </div>
             <div class="rpg-dlg" hidden>
               <div class="rpg-dlg-top">
                 <div class="rpg-dlg-title">
@@ -1943,7 +2041,7 @@ Sitemap: https://bryankim.org/sitemap.xml
 - **Lab & Fellowships**: Director, Texas A&M Game Lab (https://tamu.games/); Faculty Fellow, Institute for Applied Creativity (IAC); Core Faculty, Ph.D. in Visual Computing & Interactive Media (VCIM)
 - **Education**: Ph.D. in Critical Game Design, Rensselaer Polytechnic Institute (first Ph.D.-granting program in Critical Game Design in the United States); M.E.T., Carnegie Mellon University Entertainment Technology Center; B.S., Purdue University
 - **Industry**: Former Fortnite Battle Royale Producer at Epic Games; Founder & CEO of MeDKit
-- **Research Expertise**: Game Design & Development, Serious Games, Therapeutic Games / Digital Therapeutics, Educational Games, XR Game Research, Accessible & Brain-Computer Interface (EEG/BCI) Gaming, Alzheimer's Cognitive Training Games, AI in Gaming
+- **Research Expertise**: Game Design & Development, Serious Games, Social AI in Games, Therapeutic Games / Digital Therapeutics, Educational Games, XR Game Research & Embodied Interaction, Accessible & Brain-Computer Interface (EEG/BCI) Gaming, Alzheimer's Cognitive Training Games, AI in Games
 
 ## TAMU Courses Taught
 {course_lines}
